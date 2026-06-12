@@ -1,62 +1,34 @@
-from flask import Flask, render_template, request
+import streamlit as st
 import google.generativeai as genai
 
-app = Flask(__name__)
-
-# Replace with your Gemini API key
-genai.configure(api_key="AQ.Ab8RN6LbWrvA0Ab1vNp3CkCB23fms61kF1WYwbN1kDqpE_XMAg")
+genai.configure(api_key="YOUR_GEMINI_API_KEY")
 
 model = genai.GenerativeModel("gemini-1.5-flash")
 
-@app.route("/")
-def home():
-    return render_template("index.html")
+st.title("AI-Powered Study Buddy")
 
-@app.route("/generate", methods=["POST"])
-def generate():
-    text = request.form["notes"]
-    action = request.form["action"]
+notes = st.text_area("Enter notes or topic")
 
-    if action == "summary":
-        prompt = f"""
-        Summarize the following notes in simple bullet points:
+option = st.selectbox(
+    "Choose Action",
+    ["Summarize", "Generate Quiz", "Flashcards", "Explain Topic"]
+)
 
-        {text}
-        """
+if st.button("Generate"):
 
-    elif action == "quiz":
-        prompt = f"""
-        Generate 5 multiple-choice questions with answers from:
+    if option == "Summarize":
+        prompt = f"Summarize these notes:\n{notes}"
 
-        {text}
-        """
+    elif option == "Generate Quiz":
+        prompt = f"Generate 5 MCQs from:\n{notes}"
 
-    elif action == "flashcards":
-        prompt = f"""
-        Generate flashcards from these notes.
+    elif option == "Flashcards":
+        prompt = f"Generate flashcards from:\n{notes}"
 
-        Format:
-        Q: Question
-        A: Answer
-
-        Notes:
-        {text}
-        """
-
-    elif action == "explain":
-        prompt = f"""
-        Explain the following topic in very simple terms for a student:
-
-        {text}
-        """
+    else:
+        prompt = f"Explain this topic simply:\n{notes}"
 
     response = model.generate_content(prompt)
 
-    return render_template(
-        "index.html",
-        result=response.text,
-        notes=text
-    )
-
-if __name__ == "__main__":
-    app.run(debug=True)
+    st.subheader("Result")
+    st.write(response.text)
