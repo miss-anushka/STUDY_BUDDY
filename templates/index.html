@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Study Buddy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>AI-Powered Study Buddy</h1>
+
+    <form action="/generate" method="POST">
+
+        <textarea
+            name="notes"
+            placeholder="Enter notes or topic here..."
+            required>{{ notes if notes else '' }}</textarea>
+
+        <div class="buttons">
+
+            <button type="submit" name="action" value="summary">
+                Summarize
+            </button>
+
+            <button type="submit" name="action" value="quiz">
+                Generate Quiz
+            </button>
+
+            <button type="submit" name="action" value="flashcards">
+                Flashcards
+            </button>
+
+            <button type="submit" name="action" value="explain">
+                Explain Topic
+            </button>
+
+        </div>
+
+    </form>
+
+    {% if result %}
+    <div class="result">
+        <h2>Result</h2>
+        <pre>{{ result }}</pre>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
